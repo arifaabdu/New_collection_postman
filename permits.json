@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Arifa",
+      "email": "arifa@test.com",
+      "role": "Tester"
+    },
+    {
+      "id": "2",
+      "name": "Rahul",
+      "email": "rahul@test.com",
+      "role": "Developer"
+    },
+    {
+      "name": "Priya",
+      "email": "arifa@test.com",
+      "role": "Doctor",
+      "id": "RdmL77SZxeQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

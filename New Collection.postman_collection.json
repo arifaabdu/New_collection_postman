@@ -1,0 +1,172 @@
+{
+  "info": {
+    "_postman_id": "87e0bc91-34cf-4c0a-aa14-1c490fd5f8f7",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "42883337"
+  },
+  "item": [
+    {
+      "name": "All student",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "pm.test(\"students data\", () => {\r",
+              "\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "\r",
+              "    pm.expect(jsonData[0].name).to.equal(\"Arifa\");\r",
+              "\r",
+              "    pm.expect(jsonData[0].email).to.be.a(\"string\");\r",
+              "    pm.expect(jsonData[2].role).to.be.a(\"string\");\r",
+              "\r",
+              "});\r",
+              "const schema = {\r",
+              "    \"type\": \"array\",\r",
+              "    \"properties\": {\r",
+              "        \"name\": { \"type\": \"string\" },\r",
+              "        \"email\": { \"type\": \"string\" },\r",
+              "        \"age\": { \"type\": \"number\" }\r",
+              "    },\r",
+              "    \"required\": [\"name\", \"email\", \"age\"]\r",
+              "};\r",
+              "\r",
+              "pm.test(\"Schema Validation\", () => {\r",
+              "\r",
+              "    let response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(tv4.validate(response, schema)).to.be.true;\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "single student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/users/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Priya\",\r\n    \"email\": \"arifa@test.com\",\r\n    \"role\": \"Doctor\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Divya\",\r\n    \"email\": \"arifa@test.com\",\r\n    \"role\": \"Doctor\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users/ykO3nr_EBuA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users",
+            "ykO3nr_EBuA"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Priya\",\r\n    \"email\": \"arifa@test.com\",\r\n    \"role\": \"Doctor\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/users/ykO3nr_EBuA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users",
+            "ykO3nr_EBuA"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
